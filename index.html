@@ -1,0 +1,876 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Nounou ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --wine:#70263b;
+ --rose:#e99aaa;
+ --cream:#fff0e5;
+ --gold:#e8c58c;
+ --dark:#170d16;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+ background:radial-gradient(ellipse at top,#512638,#1b101b 65%,#100a12);
+ color:var(--cream);
+ font-family:'Cormorant Garamond',serif;
+ overflow-x:hidden;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ opacity:.4;
+ background-image:radial-gradient(#fff 1px,transparent 1px);
+ background-size:35px 35px;
+ animation:snow 15s linear infinite;
+ z-index:0;
+}
+
+@keyframes snow{
+ to{background-position:0 400px}
+}
+
+@keyframes fade{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes float{
+ 50%{transform:translateY(-12px)}
+}
+
+@keyframes heartbeat{
+ 50%{transform:scale(1.2)}
+}
+
+section,header,footer{position:relative;z-index:1}
+
+button{
+ font-family:inherit;
+ cursor:pointer;
+}
+
+#intro{
+ position:fixed;
+ inset:0;
+ z-index:100;
+ background:radial-gradient(ellipse,#57283c,#130b14);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:25px;
+ transition:opacity 1s,visibility 1s;
+}
+
+#intro.hide{
+ opacity:0;
+ visibility:hidden;
+}
+
+.intro-content{
+ animation:fade 1.5s;
+}
+
+.intro-heart{
+ font-size:65px;
+ color:var(--rose);
+ animation:heartbeat 1.5s infinite;
+}
+
+.intro-content h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(35px,7vw,65px);
+ margin:20px 0;
+ font-style:italic;
+}
+
+.intro-content p{
+ font-size:22px;
+ color:#e9c8c2;
+ margin-bottom:30px;
+}
+
+.open-btn{
+ background:linear-gradient(135deg,#a6425c,#70263b);
+ border:1px solid #e8c58c;
+ color:white;
+ padding:15px 35px;
+ border-radius:50px;
+ font-size:18px;
+ transition:.3s;
+}
+
+.open-btn:hover{
+ transform:scale(1.07);
+ box-shadow:0 0 25px #e99aaa66;
+}
+
+nav{
+ position:sticky;
+ top:0;
+ z-index:10;
+ display:flex;
+ justify-content:center;
+ gap:25px;
+ flex-wrap:wrap;
+ padding:18px;
+ background:#160d16e8;
+ backdrop-filter:blur(12px);
+ border-bottom:1px solid #e8c58c44;
+}
+
+nav a{
+ text-decoration:none;
+ color:#f7ded6;
+ font-size:17px;
+ transition:.3s;
+}
+
+nav a:hover{color:var(--gold)}
+
+.hero{
+ min-height:90vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ text-align:center;
+ padding:50px 20px;
+}
+
+.eyebrow{
+ color:var(--gold);
+ letter-spacing:4px;
+ font-size:14px;
+ text-transform:uppercase;
+}
+
+.hero h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(45px,9vw,95px);
+ font-style:italic;
+ font-weight:400;
+ margin:30px 0;
+ color:#ffe1d7;
+ text-shadow:0 0 30px #ed829955;
+}
+
+.hero p{
+ max-width:650px;
+ font-size:25px;
+ line-height:1.7;
+ color:#eac9c4;
+}
+
+.hero-heart{
+ margin-top:35px;
+ font-size:35px;
+ color:var(--rose);
+ animation:float 3s infinite;
+}
+
+.section{
+ max-width:1050px;
+ margin:100px auto;
+ padding:0 22px;
+}
+
+.title{
+ text-align:center;
+ font-family:'Playfair Display',serif;
+ font-style:italic;
+ font-size:clamp(30px,5vw,48px);
+ font-weight:400;
+ margin-bottom:40px;
+ color:#ffe0d3;
+}
+
+.paper{
+ background:linear-gradient(135deg,#f7e4d2,#e9c9ad);
+ color:#432532;
+ padding:45px;
+ max-width:850px;
+ margin:auto;
+ border-radius:5px;
+ box-shadow:0 20px 60px #0006;
+ position:relative;
+}
+
+.paper:after{
+ content:"";
+ position:absolute;
+ inset:10px;
+ border:1px solid #9d6e5a66;
+ pointer-events:none;
+}
+
+.story{
+ text-align:center;
+ font-size:22px;
+ line-height:2;
+}
+
+.story p{margin-bottom:22px}
+
+.story strong{color:#8c344c}
+
+.divider{
+ text-align:center;
+ color:var(--wine);
+ font-size:28px;
+ margin:25px 0;
+}
+
+.timeline{
+ max-width:750px;
+ margin:auto;
+ position:relative;
+}
+
+.timeline:before{
+ content:"";
+ position:absolute;
+ top:0;
+ bottom:0;
+ left:50%;
+ width:1px;
+ background:#e8c58c88;
+}
+
+.event{
+ width:50%;
+ padding:20px 35px;
+ position:relative;
+}
+
+.event:nth-child(odd){margin-left:50%}
+
+.event:before{
+ content:"♡";
+ position:absolute;
+ top:25px;
+ left:-12px;
+ color:var(--rose);
+ background:#271421;
+ border-radius:50%;
+ padding:3px 8px;
+}
+
+.event:nth-child(even):before{
+ left:auto;
+ right:-12px;
+}
+
+.event-card{
+ background:#ffffff0d;
+ border:1px solid #e8c58c55;
+ padding:25px;
+ border-radius:15px;
+ transition:.3s;
+}
+
+.event-card:hover{
+ transform:translateY(-5px);
+ background:#ffffff16;
+}
+
+.event-card h3{
+ font-family:'Playfair Display',serif;
+ font-size:25px;
+ color:var(--gold);
+ margin-bottom:10px;
+}
+
+.event-card p{
+ font-size:19px;
+ line-height:1.6;
+ color:#f1dcd5;
+}
+
+.memories{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:25px;
+}
+
+.memory{
+ background:#f8e6d5;
+ padding:12px 12px 20px;
+ color:#492936;
+ transform:rotate(var(--tilt,1deg));
+ box-shadow:0 12px 30px #0006;
+ transition:.4s;
+}
+
+.memory:nth-child(even){--tilt:-2deg}
+
+.memory:hover{
+ transform:rotate(0) scale(1.04);
+}
+
+.photo{
+ height:250px;
+ background:linear-gradient(145deg,#d8b8a1,#f3dfc8);
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ color:#754b50;
+ position:relative;
+}
+
+.photo img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+}
+
+.photo input{
+ position:absolute;
+ bottom:10px;
+ left:5%;
+ width:90%;
+ font-size:12px;
+ background:#fff9;
+ padding:7px;
+ border-radius:10px;
+}
+
+.memory textarea{
+ width:100%;
+ border:0;
+ background:transparent;
+ resize:vertical;
+ text-align:center;
+ margin-top:15px;
+ font:italic 18px 'Cormorant Garamond',serif;
+ color:#432532;
+ min-height:55px;
+}
+
+.quote{
+ text-align:center;
+ max-width:750px;
+ margin:80px auto;
+ padding:45px 25px;
+ border-top:1px solid #e8c58c66;
+ border-bottom:1px solid #e8c58c66;
+}
+
+.quote p{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(25px,4vw,38px);
+ line-height:1.6;
+ font-style:italic;
+ color:#ffe0d4;
+}
+
+.quote span{
+ display:block;
+ margin-top:20px;
+ color:var(--gold);
+ font-size:20px;
+}
+
+.letter-box{
+ max-width:700px;
+ margin:auto;
+ text-align:center;
+ background:linear-gradient(135deg,#f7e4d2,#e9c9ad);
+ color:#432532;
+ padding:35px;
+ border-radius:8px;
+ box-shadow:0 20px 60px #0006;
+}
+
+.envelope{
+ font-size:65px;
+ margin:15px;
+}
+
+.letter{
+ display:none;
+ text-align:left;
+ font-size:21px;
+ line-height:1.9;
+ margin-top:30px;
+}
+
+.letter.show{
+ display:block;
+ animation:fade 1s;
+}
+
+.surprise{
+ text-align:center;
+ background:#ffffff0b;
+ border:1px solid #e8c58c77;
+ border-radius:20px;
+ padding:55px 20px;
+ max-width:750px;
+ margin:auto;
+}
+
+.surprise h3{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(30px,5vw,45px);
+ font-style:italic;
+ line-height:1.5;
+ margin:30px 0;
+}
+
+.buttons{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:25px;
+ flex-wrap:wrap;
+ min-height:80px;
+}
+
+.yes,.no{
+ padding:14px 35px;
+ border-radius:50px;
+ font-size:19px;
+}
+
+.yes{
+ background:#a83c58;
+ border:1px solid var(--gold);
+ color:white;
+}
+
+.no{
+ background:transparent;
+ border:1px solid white;
+ color:white;
+ position:relative;
+}
+
+#answer{
+ margin-top:30px;
+ font-size:25px;
+ color:#ffb4c1;
+}
+
+footer{
+ text-align:center;
+ padding:60px 20px;
+ font-size:25px;
+ color:#eac4b9;
+ line-height:1.8;
+}
+
+@media(max-width:600px){
+ nav{gap:12px;padding:13px 5px}
+ nav a{font-size:14px}
+ .paper{padding:30px 22px}
+ .timeline:before{left:10px}
+ .event,.event:nth-child(odd){
+ width:100%;
+ margin-left:0;
+ padding:15px 35px;
+ }
+ .event:before,.event:nth-child(even):before{
+ left:-2px;
+ right:auto;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+ <div class="intro-content">
+  <div class="intro-heart">♡</div>
+  <div class="eyebrow">A little gift made with love</div>
+  <h1>For My Nounou</h1>
+  <p>I have something special for you...</p>
+  <button class="open-btn" onclick="openGift()">Open Your Gift ♡</button>
+ </div>
+</div>
+
+<nav>
+ <a href="#home">♡ Home</a>
+ <a href="#story">Our Story</a>
+ <a href="#timeline">Our Journey</a>
+ <a href="#memories">Memories</a>
+ <a href="#letter">My Letter</a>
+ <a href="#surprise">Surprise</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+ <div class="eyebrow">December · A special Christmas</div>
+ <h1>Our Little Love Story ♡</h1>
+ <p>
+  Some beautiful things happen without a plan.
+  And somehow, the most beautiful one was meeting you.
+ </p>
+ <div class="hero-heart">♡ ❄ ♡</div>
+</section>
+
+<!-- STORY -->
+<section class="section" id="story">
+ <h2 class="title">How It All Began ♡</h2>
+
+ <div class="paper story">
+
+  <p>My Nounou, our love story… where do I even begin?</p>
+
+  <p>
+  Meeting you was honestly one of the best things
+  that ever happened to me. We met completely
+  out of nowhere. Neither of us was expecting
+  anything special.
+  </p>
+
+  <p>
+  It all started at <strong>Café Boban...</strong>
+  Our first meeting, our first look, our first touch.
+  I still remember those little details.
+  </p>
+
+  <p>
+  Our first motorcycle ride, our first laugh,
+  and all those little moments that might have
+  seemed ordinary to someone else but became
+  unforgettable memories for us.
+  </p>
+
+  <p>
+  It's funny how life works sometimes.
+  One unexpected thing can bring two people
+  closer without them even realizing it.
+  </p>
+
+  <div class="divider">♡ Saif eddine is here for yyy ♡</div>
+
+  <p><strong>Maybe that was the first sign of love.</strong></p>
+
+  <p>
+  After that day, one meeting became another,
+  and another. We started wanting to see each
+  other again. We started finding reasons to meet,
+  spending more time together, talking more,
+  laughing more.
+  </p>
+
+  <p>
+  Somewhere between those meetings, something changed.
+  I started noticing the interest between us,
+  the excitement of seeing each other again,
+  and the conversations that never seemed long enough.
+  </p>
+
+  <p>
+  I still remember the first day we talked.
+  I didn't know that this conversation would become
+  part of a story I would one day call our love story.
+  </p>
+
+  <p>
+  And look at us now...
+  From two people who met unexpectedly to two people
+  who share memories, feelings, jokes and moments.
+  </p>
+
+  <p>
+  We have our misunderstandings and difficult days,
+  but what matters to me is that we keep choosing
+  each other and trying to make things better.
+  </p>
+
+  <p>
+  This Christmas, I don't just want to celebrate
+  a beautiful occasion. I want to celebrate US.
+  Our beginning, our little adventures,
+  our firsts and all the memories waiting for us.
+  </p>
+
+  <p>
+  If someone ever asks me how our story started,
+  I'll simply say:
+  </p>
+
+  <p>
+  <strong>
+  It started out of nowhere, with two people
+  who weren't expecting anything...
+  and somehow, they became something special
+  to each other.
+  </strong>
+  </p>
+
+  <div class="divider">♡</div>
+
+  <p>
+  Merry Christmas, my Nounou.
+  Thank you for being part of my story.
+  And I hope this is only the beginning
+  of all the beautiful chapters we still
+  have to write together.
+  </p>
+
+ </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section" id="timeline">
+ <h2 class="title">Our Little Journey ♡</h2>
+
+ <div class="timeline">
+
+  <div class="event">
+   <div class="event-card">
+    <h3>01 · The First Meeting</h3>
+    <p>Café Boban. A random day that became the beginning of everything.</p>
+   </div>
+  </div>
+
+  <div class="event">
+   <div class="event-card">
+    <h3>02 · The First Look</h3>
+    <p>That first look, that first touch... little moments I still remember.</p>
+   </div>
+  </div>
+
+  <div class="event">
+   <div class="event-card">
+    <h3>03 · The First Ride</h3>
+    <p>Our first motorcycle ride and a memory that will always stay with me.</p>
+   </div>
+  </div>
+
+  <div class="event">
+   <div class="event-card">
+    <h3>04 · More Meetings</h3>
+    <p>One meeting became many. And every time, I wanted to see you again.</p>
+   </div>
+  </div>
+
+  <div class="event">
+   <div class="event-card">
+    <h3>05 · Something Special</h3>
+    <p>Without noticing, we started becoming an important part of each other's lives.</p>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote">
+ <p>
+  "I wasn't looking for a love story,
+  but somehow life wrote one with you."
+ </p>
+ <span>— To my Nounou ♡</span>
+</div>
+
+<!-- MEMORIES -->
+<section class="section" id="memories">
+ <h2 class="title">Our Beautiful Memories ♡</h2>
+
+ <p style="text-align:center;font-size:20px;margin-bottom:35px;color:#eac4b9">
+  Every picture has a story. These are little pieces of ours.
+ </p>
+
+ <div class="memories">
+
+  <div class="memory">
+   <div class="photo">
+    <img src="us.jpeg" alt="Our first meeting">
+    <input type="file" accept="image/*" onchange="addPhoto(this)">
+   </div>
+   <textarea placeholder="write something... ♡"></textarea>
+  </div>
+
+  <div class="memory">
+   <div class="photo">
+    <img src="us1.jpeg" alt="A beautiful memory">
+    <input type="file" accept="image/*" onchange="addPhoto(this)">
+   </div>
+   <textarea placeholder="A moment I will never forget..."></textarea>
+  </div>
+
+  <div class="memory">
+   <div class="photo">
+    <img src="us5.jpeg" alt="Your smile">
+    <input type="file" accept="image/*" onchange="addPhoto(this)">
+   </div>
+   <textarea placeholder="Your beautiful smile..."></textarea>
+  </div>
+
+  <div class="memory">
+   <div class="photo">
+    <img src="us3.jpeg" alt="Our adventure">
+    <input type="file" accept="image/*" onchange="addPhoto(this)">
+   </div>
+   <textarea placeholder="Our little adventures..."></textarea>
+  </div>
+
+  <div class="memory">
+   <div class="photo">
+    <img src="us4.jpeg" alt="A special day">
+    <input type="file" accept="image/*" onchange="addPhoto(this)">
+   </div>
+   <textarea placeholder="One more beautiful day..."></textarea>
+  </div>
+
+  <div class="memory">
+   <div class="photo">
+    <img src="us2.jpeg" alt="More memories">
+    <input type="file" accept="image/*" onchange="addPhoto(this)">
+   </div>
+   <textarea placeholder="To be continued... ♡"></textarea>
+  </div>
+
+ </div>
+</section>
+
+<!-- LETTER -->
+<section class="section" id="letter">
+ <h2 class="title">A Letter Just For You 💌</h2>
+
+ <div class="letter-box">
+  <div class="envelope">💌</div>
+  <p style="font-size:21px">There are things I don't always know how to say...</p>
+
+  <button class="open-btn" id="letterButton" onclick="toggleLetter()">
+   Open My heart ♡
+  </button>
+
+  <div class="letter" id="letterText">
+
+   <p>My favourite person nounou ,</p>
+
+   <p>
+   I don't need a perfect season to feel lucky.
+   Sometimes, one unexpected person makes
+   ordinary days feel special.
+   </p>
+
+   <p>
+   Thank you for the smiles, the little conversations,
+   the beautiful memories and every moment
+   we have shared.
+   </p>
+
+   <p>
+   I hope this Christmas brings you warmth,
+   peace and countless reasons to smile.
+   </p>
+
+   <p>
+   I don't know what the future holds,
+   but I hope I get to share many more
+   Christmases and beautiful moments with you.
+   </p>
+
+   <p>With all my love,</p>
+   <p><strong>Your favourite person Saif eddine ♡</strong></p>
+
+  </div>
+ </div>
+</section>
+
+<!-- SURPRISE -->
+<section class="section" id="surprise">
+ <h2 class="title">One Last Surprise ✨</h2>
+
+ <div class="surprise">
+
+  <div class="eyebrow">A little question for my Nounou</div>
+
+  <h3>
+   Will you keep writing this beautiful
+   love story with me? ♡
+  </h3>
+
+  <div class="buttons">
+   <button class="yes" onclick="sayYes()">♡ YES!</button>
+   <button class="no" id="noButton">No</button>
+  </div>
+
+  <div id="answer"></div>
+
+ </div>
+</section>
+
+<footer>
+ Merry Christmas, my Nounou ♡
+ <br>
+ <span style="font-size:18px;color:#d9ad9f">
+  One unexpected meeting. A thousand beautiful memories.
+ </span>
+ <br><br>
+ <span style="color:#e99aaa">Forever a beautiful beginning. ♡</span>
+</footer>
+
+<script>
+
+function openGift(){
+ document.getElementById('intro').classList.add('hide');
+}
+
+function addPhoto(input){
+ const file=input.files[0];
+ if(!file)return;
+
+ const img=input.parentElement.querySelector('img');
+ img.src=URL.createObjectURL(file);
+}
+
+function toggleLetter(){
+ const letter=document.getElementById('letterText');
+ const button=document.getElementById('letterButton');
+
+ letter.classList.toggle('show');
+
+ button.textContent=letter.classList.contains('show')
+ ?'Close My Letter ♡'
+ :'Open My Letter ♡';
+}
+
+const noButton=document.getElementById('noButton');
+
+noButton.addEventListener('pointerenter',()=>{
+ const x=Math.random()*120-60;
+ const y=Math.random()*70-35;
+ noButton.style.transform=`translate(${x}px,${y}px)`;
+});
+
+noButton.addEventListener('click',()=>{
+ noButton.style.transform=
+ `translate(${Math.random()*100-50}px,${Math.random()*60-30}px)`;
+});
+
+function sayYes(){
+ document.getElementById('answer').innerHTML=
+ ' ❤️<br>You just made my Christmas magical!<br> I love y  my sunchine.';
+}
+
+</script>
+
+</body>
+</html>
